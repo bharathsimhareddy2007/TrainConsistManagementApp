@@ -1,38 +1,42 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 public class Main{
 
     public static void main(String[] args) {
 
-        System.out.println("=====================================");
-        System.out.println(" UC3 - Track Unique Bogie IDs ");
-        System.out.println("=====================================\n");
+        System.out.println("========================================");
+        System.out.println("UC4 - Maintain Ordered Bogie Consist");
+        System.out.println("========================================\n");
 
-        // Create a Set to store unique bogie IDs
-        // HashSet stores only unique values
-        Set<String> bogies = new HashSet<>();
+        // Create LinkedList
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // ---- ADD IDs (including duplicates) ----
-        // add() inserts bogie IDs into the set
-        bogies.add("BG101");
-        bogies.add("BG102");
-        bogies.add("BG103");
-        bogies.add("BG104");
+        // Add bogies
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        // Duplicate entries (will be ignored automatically)
-        bogies.add("BG101"); // duplicate
-        bogies.add("BG102"); // duplicate
+        // Display initial list
+        System.out.println("Initial Train Consist:");
+        System.out.println(trainConsist);
 
-        // Display final bogie IDs
-        System.out.println("Bogie IDs After Insertion:");
-        System.out.println(bogies);
+        // Insert Pantry Car at position 2
+        trainConsist.add(2, "Pantry Car");
 
-        System.out.println("\nNote:");
-        System.out.println("Duplicates are automatically ignored by HashSet.");
+        System.out.println("\nAfter Inserting 'Pantry Car' at position 2:");
+        System.out.println(trainConsist);
 
-        System.out.println("\nUC3 uniqueness validation completed...");
+        // Remove first and last bogie
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
+
+        System.out.println("\nAfter Removing First and Last Bogie:");
+        System.out.println(trainConsist);
+
+        System.out.println("\nUC4 ordered consist operations completed...");
     }
 }
